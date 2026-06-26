@@ -1,6 +1,36 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { 
+  FaEye, 
+  FaGlasses, 
+  FaSearch, 
+  FaShieldAlt, 
+  FaBolt, 
+  FaUserCheck, 
+  FaTint, 
+  FaSmile, 
+  FaExpandArrowsAlt, 
+  FaHeartbeat, 
+  FaDesktop, 
+  FaGraduationCap 
+} from 'react-icons/fa';
+
+const iconMap = {
+  "https://img.icons8.com/ios/100/visible.png": <FaEye className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/ophthalmology.png": <FaEye className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/flash-on.png": <FaBolt className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/checked-user-male.png": <FaUserCheck className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/eye-drops.png": <FaTint className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/shield.png": <FaShieldAlt className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/face-id.png": <FaSmile className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/length-width.png": <FaExpandArrowsAlt className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/glasses.png": <FaGlasses className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/search.png": <FaSearch className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/pulse.png": <FaHeartbeat className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/monitor.png": <FaDesktop className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />,
+  "https://img.icons8.com/ios/100/graduation-cap.png": <FaGraduationCap className="text-eyeTeal-900 text-3xl group-hover:text-eyeTeal-950 transition-colors duration-300" />
+};
 
 const benefitsData = {
   '0': {
@@ -264,7 +294,7 @@ const benefitsData = {
       }
     ]
   },
-  '9': {
+  '11': {
     heading: 'Benefits of Professional Stye Treatment',
     items: [
       {
@@ -293,7 +323,7 @@ const benefitsData = {
       }
     ]
   },
-  '10': {
+  '9': {
     heading: 'Advantages of Early Disease Diagnosis',
     items: [
       {
@@ -322,7 +352,7 @@ const benefitsData = {
       }
     ]
   },
-  '11': {
+  '10': {
     heading: 'Why Choose Our Prescription Lenses',
     items: [
       {
@@ -384,28 +414,46 @@ const Benefits = () => {
         </motion.div>
 
         <div className="flex justify-center">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl">
+          <motion.div 
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: { staggerChildren: 0.1 }
+              }
+            }}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-40px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl w-full"
+          >
             {treatmentBenefits.items.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ y: 30, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 * index }}
-                className="group flex justify-center"
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
+                }}
+                className="group flex justify-center h-full w-full"
               >
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border border-gray-100 w-full max-w-xs">
-                  <div className="p-6 text-center h-full flex flex-col">
-                    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-eyeTeal-50 flex items-center justify-center group-hover:bg-eyeGold-100 transition-colors duration-300">
-                      <img 
-                        src={item.icon} 
-                        alt={item.alt} 
-                        className="w-12 h-12 object-contain"
-                      />
+                <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full transition-all duration-300 hover:shadow-2xl hover:-translate-y-2.5 border border-gray-105/60 w-full max-w-xs">
+                  <div className="p-6 text-center h-full flex flex-col justify-between">
+                    <div>
+                      <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-eyeTeal-50 flex items-center justify-center group-hover:bg-eyeGold-100 transition-colors duration-300">
+                        {iconMap[item.icon] ? (
+                          iconMap[item.icon]
+                        ) : (
+                          <img 
+                            src={item.icon} 
+                            alt={item.alt} 
+                            className="w-12 h-12 object-contain"
+                          />
+                        )}
+                      </div>
+                      <h3 className="text-xl font-extrabold text-slate-800 mb-3">
+                        {item.title}
+                      </h3>
                     </div>
-                    <h3 className="text-xl font-extrabold text-slate-800 mb-3">
-                      {item.title}
-                    </h3>
                     <p className="text-slate-600 flex-grow text-sm font-semibold">
                       {item.description}
                     </p>
@@ -413,7 +461,7 @@ const Benefits = () => {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </motion.section>

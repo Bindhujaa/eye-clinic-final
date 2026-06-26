@@ -21,7 +21,7 @@ const treatments = [
   },
   {
     title: 'Pterygium Treatment',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80',
+    image: '/images/pterygium_treatment.png',
     description: 'Expert surgical removal and conjunctival autografting to prevent recurrence and restore smooth corneal surface.',
     iconName: 'FaEye',
   },
@@ -63,7 +63,7 @@ const treatments = [
   },
   {
     title: 'Foreign Body Removal & Lid Suturing',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80',
+    image: '/images/foreign_body_removal.png',
     description: 'Emergency extraction of corneal/conjunctival foreign bodies and cosmetic eyelid laceration repairs.',
     iconName: 'FaHospitalSymbol',
   },
@@ -81,7 +81,7 @@ const treatments = [
   },
   {
     title: 'Stye Treatment',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80',
+    image: '/images/stye_treatment.png',
     description: 'Effective medical therapies, warm compresses, or minor drainage for persistent eyelid styes and chalazions.',
     iconName: 'FaHospitalSymbol',
   }
@@ -122,20 +122,39 @@ const Treatments = () => {
         </motion.div>
 
         {/* Treatment Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          key={showAll ? 'all' : 'some'}
+          variants={{
+            hidden: { opacity: 0 },
+            show: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.08
+              }
+            }
+          }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {visibleTreatments.map((treatment, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between"
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
+              }}
+              whileHover={{ 
+                y: -10,
+                scale: 1.02,
+                boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
+              }}
+              className="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 border border-slate-100 flex flex-col justify-between"
             >
               <div>
                 {/* Image */}
-                <div className="relative h-52 overflow-hidden bg-slate-900">
+                <div className="relative h-52 overflow-hidden bg-slate-900 group">
                   <img
                     src={treatment.image}
                     alt={treatment.title}
@@ -163,14 +182,14 @@ const Treatments = () => {
               <div className="p-6 pt-0">
                 <button
                   onClick={() => handleLearnMore(treatment, index)}
-                  className="w-full bg-eyeTeal-50 hover:bg-eyeTeal-900 hover:text-white text-eyeTeal-900 border border-eyeTeal-900/10 font-bold py-3 px-4 rounded-xl transition duration-300 text-sm flex items-center justify-center gap-1.5"
+                  className="w-full bg-eyeTeal-50 hover:bg-eyeTeal-900 hover:text-white text-eyeTeal-900 border border-eyeTeal-900/10 font-bold py-3 px-4 rounded-xl transition duration-300 text-sm flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   Learn More Detail
                 </button>
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* View All Button */}
         {treatments.length > 6 && (

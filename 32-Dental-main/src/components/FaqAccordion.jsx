@@ -148,7 +148,7 @@ const faqData = {
       }
     ]
   },
-  '9': {
+  '11': {
     faqs: [
       {
         question: 'Can I squeeze a stye to drain it?',
@@ -164,7 +164,7 @@ const faqData = {
       }
     ]
   },
-  '10': {
+  '9': {
     faqs: [
       {
         question: 'What is glaucoma and why is it called the silent thief of sight?',
@@ -180,7 +180,7 @@ const faqData = {
       }
     ]
   },
-  '11': {
+  '10': {
     faqs: [
       {
         question: 'What are progressive lenses?',

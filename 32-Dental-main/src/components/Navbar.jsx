@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,33 +90,62 @@ const Navbar = () => {
         </motion.div>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex gap-6 text-sm font-semibold items-center">
-          {navItems.map((item, index) => (
-            <div key={index} className="relative group">
-              <a 
-                href={item.href} 
-                className="hover:text-eyeGold-300 flex items-center gap-1 transition-colors duration-200 py-2 tracking-wider"
-                onClick={(e) => handleClick(item, e)}
+        <div className="hidden md:flex gap-6 text-sm font-semibold items-center relative">
+          {navItems.map((item, index) => {
+            const isHovered = hoveredIndex === index;
+            return (
+              <div 
+                key={index} 
+                className="relative py-2 px-3"
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
               >
-                {item.name}
-                {item.submenu && <FaChevronDown className="w-2.5 h-2.5 ml-0.5 transition-transform group-hover:rotate-180" />}
-              </a>
+                <a 
+                  href={item.href} 
+                  className="hover:text-eyeGold-200 flex items-center gap-1 transition-colors duration-200 tracking-wider relative z-10"
+                  onClick={(e) => handleClick(item, e)}
+                >
+                  {item.name}
+                  {item.submenu && <FaChevronDown className={`w-2.5 h-2.5 ml-0.5 transition-transform duration-300 ${isHovered ? 'rotate-180 text-eyeGold-300' : ''}`} />}
+                </a>
 
-              {item.submenu && (
-                <div className="absolute left-0 top-full mt-2 w-56 bg-eyeTeal-950/95 border border-eyeGold-400/30 rounded-lg shadow-xl py-2 z-50 hidden group-hover:block backdrop-blur-md">
-                  {item.submenu.map((subItem, subIndex) => (
-                    <a 
-                      key={subIndex} 
-                      href={subItem.href}
-                      className="block px-4 py-2.5 text-gray-200 hover:bg-eyeGold-500 hover:text-white transition-colors text-xs font-semibold"
+                {/* Sliding active pill indicator */}
+                {isHovered && (
+                  <motion.div
+                    layoutId="navbarHoverPill"
+                    className="absolute inset-0 bg-white/10 rounded-full z-0 border border-white/5"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+                  />
+                )}
+
+                {/* Submenu with animate-presence entry */}
+                <AnimatePresence>
+                  {item.submenu && isHovered && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute left-0 top-full mt-2 w-56 bg-[#064e5c] border border-eyeGold-400/40 rounded-xl shadow-2xl py-2.5 z-50 animate-none"
                     >
-                      {subItem.name}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+                      {item.submenu.map((subItem, subIndex) => (
+                        <a 
+                          key={subIndex} 
+                          href={subItem.href}
+                          className="block px-4 py-2.5 text-white hover:bg-eyeGold-500 hover:text-white transition-colors text-xs font-bold border-b border-white/10 last:border-b-0"
+                        >
+                          {subItem.name}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
 
         {/* Desktop Contact Callouts */}

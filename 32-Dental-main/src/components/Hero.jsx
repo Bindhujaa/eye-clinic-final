@@ -3,7 +3,7 @@ import { FaPhoneAlt, FaMapMarkerAlt, FaClock, FaEye, FaCalendarAlt } from 'react
 import { motion } from 'framer-motion';
 
 const Hero = ({ onBookAppointment }) => {
-  const doctorImage = "/images/dr_anitha.png";
+  const clinicLogo = "/images/eye_clinic_logo.png";
   const PHONE_NUMBER = "+918608463206"; 
 
   const handleCallNow = () => {
@@ -33,26 +33,26 @@ const Hero = ({ onBookAppointment }) => {
             </div>
 
             <div className="relative z-10 p-4 md:p-6">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl border-4 border-white bg-white">
+              <div className="relative overflow-hidden rounded-full shadow-2xl border-4 border-white bg-white aspect-square flex items-center justify-center">
                 <img
-                  src={doctorImage}
-                  alt="Dr. Anitha - Ophthalmologist"
-                  className="w-full h-auto object-cover transform transition-all duration-500 hover:scale-[1.02]"
-                  style={{
-                    maxHeight: '65vh',
-                    minHeight: '380px',
-                    objectPosition: 'center'
-                  }}
+                  src={clinicLogo}
+                  alt="Dr. Anitha's Eye Clinic Logo"
+                  className="w-full h-full object-cover transform transition-all duration-500 hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent"></div>
               </div>
             </div>
             
             {/* Experience Floating Badge */}
             <motion.div 
               initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.5, type: "spring" }}
+              animate={{ 
+                scale: 1,
+                y: [0, -10, 0]
+              }}
+              transition={{ 
+                scale: { delay: 0.5, type: "spring" },
+                y: { repeat: Infinity, duration: 4, ease: "easeInOut" }
+              }}
               className="absolute -bottom-4 -right-2 md:-bottom-6 md:right-2 bg-eyeTeal-900 text-white px-5 py-3 rounded-xl shadow-xl z-20 border-2 border-eyeGold-400"
             >
               <div className="text-lg md:text-xl font-bold flex items-center gap-2">
@@ -118,13 +118,24 @@ const Hero = ({ onBookAppointment }) => {
           {/* Call Action Button */}
           <div className="flex flex-col sm:flex-row gap-4 pt-2 justify-center lg:justify-start">
             <motion.button 
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={onBookAppointment}
-              className="bg-gradient-to-r from-eyeTeal-900 to-eyeTeal-800 hover:from-eyeTeal-800 hover:to-eyeTeal-700 text-white font-bold py-4 px-8 rounded-full transition duration-300 shadow-lg flex items-center justify-center gap-2 text-lg border border-eyeGold-400/20"
+              className="bg-gradient-to-r from-eyeTeal-900 to-eyeTeal-800 hover:from-eyeTeal-800 hover:to-eyeTeal-700 text-white font-bold py-4 px-8 rounded-full transition duration-300 shadow-lg flex items-center justify-center gap-2 text-lg border border-eyeGold-400/20 cursor-pointer"
             >
-              <FaCalendarAlt className="text-eyeGold-300" />
+              <FaCalendarAlt className="text-eyeGold-300 animate-bounce" />
               <span>Book Appointment Today</span>
+            </motion.button>
+            
+            <motion.button 
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                document.getElementById('ai-vision-lab')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-white hover:bg-slate-50 text-eyeTeal-900 font-bold py-4 px-8 rounded-full transition duration-300 shadow-md flex items-center justify-center gap-2 text-lg border-2 border-eyeTeal-900/10 cursor-pointer"
+            >
+              <span className="text-eyeGold-500 font-bold">✨ AI Vision Lab</span>
             </motion.button>
           </div>
         </motion.div>

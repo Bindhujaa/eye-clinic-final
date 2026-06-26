@@ -156,7 +156,7 @@ const recoveryData = {
       },
     ]
   },
-  '9': {
+  '11': {
     heading: 'Home Care Instructions for Styes',
     content: [
       {
@@ -173,7 +173,7 @@ const recoveryData = {
       },
     ]
   },
-  '10': {
+  '9': {
     heading: 'Aftercare for Common Eye Diseases',
     content: [
       {
@@ -190,7 +190,7 @@ const recoveryData = {
       },
     ]
   },
-  '11': {
+  '10': {
     heading: 'Caring for your New Spectacles',
     content: [
       {

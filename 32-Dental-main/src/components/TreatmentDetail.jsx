@@ -15,7 +15,7 @@ const treatmentDetails = [
   {
     id: '1',
     title: 'Pterygium Treatment',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/pterygium_treatment.png',
     intro: `A pterygium is a fleshy growth that develops on the conjunctiva and can grow onto the cornea, causing irritation, redness, and blurred vision if left untreated.`,
     heading: 'Understanding Pterygium Treatment',
     content: `Pterygium surgery is a procedure to remove this benign, wing-shaped growth. At our clinic, we perform advanced pterygium excision with conjunctival autografting (CAG) using sutureless techniques (fibrin glue) to ensure minimal post-operative discomfort, faster healing, and a significantly lower recurrence rate.`
@@ -71,21 +71,21 @@ const treatmentDetails = [
   {
     id: '8',
     title: 'Foreign Body Removal & Lid Suturing',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/foreign_body_removal.png',
     intro: `Ocular emergencies like dust, metal pieces, or glass entering the eye, or cuts on the eyelids, require immediate, sterile specialist care to prevent permanent corneal scarring or infection.`,
     heading: 'Emergency Eye & Eyelid Care',
     content: `Our emergency eye service provides prompt extraction of corneal and conjunctival foreign bodies under slit lamp magnification, and meticulous suturing of eyelid lacerations using fine, cosmetic sutures to preserve lid anatomy and function.`
   },
   {
-    id: '9',
+    id: '11',
     title: 'Stye Treatment',
-    image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stye_treatment.png',
     intro: `A stye is a painful, red bump that forms near the edge of the eyelid, often caused by a blocked gland or localized bacterial infection.`,
     heading: 'Eyelid Inflammation & Stye Care',
     content: `We offer effective medical therapies, warm compress regimens, lid hygiene plans, antibiotic ointments, and in office minor drainage (incision and curettage) for persistent, painful styes or chalazions.`
   },
   {
-    id: '10',
+    id: '9',
     title: 'Diagnosis & Treatment of Common Eye Diseases',
     image: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=1200&q=80',
     intro: `Conditions like glaucoma, dry eye syndrome, conjunctivitis (pink eye), allergies, and corneal infections require precise, early diagnosis to prevent chronic discomfort and vision damage.`,
@@ -93,7 +93,7 @@ const treatmentDetails = [
     content: `We provide professional medical consultations, state-of-the-art diagnostic testing, and customized treatment plans for a wide array of ophthalmic conditions, ensuring your eyes remain healthy and comfortable.`
   },
   {
-    id: '11',
+    id: '10',
     title: 'Spectacle Frames & Prescription Lenses',
     image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1200&q=80',
     intro: `Corrective lenses are not just for vision correction; they are a key part of your lifestyle, comfort, and personal style.`,

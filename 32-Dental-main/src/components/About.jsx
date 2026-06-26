@@ -39,10 +39,18 @@ const AboutUs = () => {
 
         {/* Stats Grid */}
         <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, staggerChildren: 0.2 }}
-          viewport={{ once: true }}
+          variants={{
+            hidden: { opacity: 0 },
+            show: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.1
+              }
+            }
+          }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20"
         >
           {[
@@ -53,8 +61,16 @@ const AboutUs = () => {
           ].map((item, index) => (
             <motion.div
               key={index}
-              whileHover={{ y: -5 }}
-              className="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg border border-slate-100 transition-all"
+              variants={{
+                hidden: { opacity: 0, y: 25 },
+                show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
+              }}
+              whileHover={{ 
+                y: -8,
+                scale: 1.03,
+                boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
+              }}
+              className="bg-white p-6 rounded-xl shadow-md text-center border border-slate-100 transition-all cursor-default"
             >
               <div className="flex justify-center mb-3">{item.icon}</div>
               <h4 className="text-3xl font-extrabold text-slate-900 mb-2">{item.value}</h4>

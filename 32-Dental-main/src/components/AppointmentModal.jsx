@@ -124,7 +124,7 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     placeholder="Enter full name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800"
                   />
                 </div>
 
@@ -140,7 +140,7 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     placeholder="Enter age"
                     value={formData.age}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800"
                   />
                 </div>
               </div>
@@ -156,7 +156,7 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     placeholder="Enter mobile number"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800"
                   />
                 </div>
 
@@ -167,10 +167,12 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800 cursor-pointer"
                   >
                     {treatments.map((t, i) => (
-                      <option key={i} value={t.title}>{t.title}</option>
+                      <option key={i} value={t.title} className="bg-white text-slate-800">
+                        {t.title}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -187,7 +189,7 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     min={new Date().toISOString().split('T')[0]}
                     value={formData.date}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800"
                   />
                 </div>
 
@@ -198,11 +200,11 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                     name="timeSlot"
                     value={formData.timeSlot}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all bg-white text-slate-800 cursor-pointer"
                   >
-                    <option value="Morning (9:30 AM - 12:30 PM)">Morning (9:30 AM - 12:30 PM)</option>
-                    <option value="Afternoon (1:30 PM - 4:30 PM)">Afternoon (1:30 PM - 4:30 PM)</option>
-                    <option value="Evening (5:30 PM - 9:30 PM)">Evening (5:30 PM - 9:30 PM)</option>
+                    <option value="Morning (9:30 AM - 12:30 PM)" className="bg-white text-slate-800">Morning (9:30 AM - 12:30 PM)</option>
+                    <option value="Afternoon (1:30 PM - 4:30 PM)" className="bg-white text-slate-800">Afternoon (1:30 PM - 4:30 PM)</option>
+                    <option value="Evening (5:30 PM - 9:30 PM)" className="bg-white text-slate-800">Evening (5:30 PM - 9:30 PM)</option>
                   </select>
                 </div>
               </div>
@@ -216,7 +218,7 @@ Thank you. Please send this email to confirm your request. Dr. Anitha's clinic s
                   placeholder="Describe any vision issues or notes (optional)"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eyeTeal-900 focus:border-transparent transition-all resize-none bg-white text-slate-800"
                 />
               </div>
 
